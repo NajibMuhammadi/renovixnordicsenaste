@@ -63,7 +63,7 @@ export const services = [
         /*  reviewText: "", */
         reviewAuthor: "",
         footerText:
-            "Noggrann flyttstädning med städgaranti i Gävle och Gävleborg.",
+            "Noggrann flyttstädning med städgaranti i Gävle, Sandviken och Gävleborg.",
     },
 
     {
@@ -115,7 +115,7 @@ export const services = [
             "Fantastisk service! Kommer alltid i tid och gör ett grundligt jobb varje gång.", */
         reviewAuthor: "",
         footerText:
-            "Regelbunden hemstädning anpassad efter din vardag i Gävle med omnejd.",
+            "Regelbunden hemstädning anpassad efter din vardag i Gävle, Sandviken och närliggande orter.",
     },
 
     {
@@ -164,7 +164,7 @@ export const services = [
         sidebarText:
             "Kontakta oss så berättar du vad du vill ha hjälp med, så tar vi fram en offert.",
         reviewAuthor: "",
-        footerText: "Grundlig storstädning för hem i Gävle och Gävleborg.",
+        footerText: "Grundlig storstädning för hem i Gävle, Sandviken och Gävleborg.",
     },
 
     {
@@ -214,7 +214,7 @@ export const services = [
             "Kontakta oss så går vi igenom lokalen och tar fram ett upplägg för er verksamhet.",
         reviewAuthor: "",
         footerText:
-            "Kontorsstädning anpassad efter företag i Gävle och Gävleborg.",
+            "Kontorsstädning anpassad efter företag i Gävle, Sandviken och Gävleborg.",
     },
     {
         id: "fonsterputsning",
@@ -263,7 +263,7 @@ export const services = [
             "Skicka gärna antal fönster och information om bostaden så återkommer vi med en offert.",
         reviewAuthor: "",
         footerText:
-            "Fönsterputsning för hem och fastigheter i Gävle med omnejd.",
+            "Fönsterputsning för hem och fastigheter i Gävle, Sandviken och Gävleborg.",
     },
     {
         id: "trappstadning",
@@ -275,7 +275,7 @@ export const services = [
         image: "https://images.pexels.com/photos/4099467/pexels-photo-4099467.jpeg?auto=compress&cs=tinysrgb&w=800",
         color: "bg-slate-50",
         fullDescription:
-            "Vi hjälper bostadsrättsföreningar och fastighetsägare att hålla gemensamma utrymmen rena och välskötta. Städningen planeras efter fastighetens behov och kan utföras enligt ett återkommande schema.",
+            "Vi hjälper bostadsrättsföreningar och fastighetsägare i Gävle med omnejd att hålla gemensamma utrymmen rena och välskötta. Städningen planeras efter fastighetens behov och kan utföras enligt ett återkommande schema.",
         subDescription:
             "Trapphus, entréer, hissar och andra gemensamma ytor kan ingå beroende på fastighetens behov och den omfattning vi kommer överens om.",
         whyChooseTitle: "Varför välja Renovix Nordic för trappstädning?",
@@ -312,7 +312,7 @@ export const services = [
             "Kontakta oss för att gå igenom fastigheten och få en offert.",
         reviewAuthor: "",
         footerText:
-            "Regelbunden trappstädning för BRF:er och fastighetsägare i Gävleborg.",
+            "Regelbunden trappstädning för BRF:er och fastighetsägare i Gävle, Sandviken och Gävleborg.",
     },
 
     {
@@ -325,7 +325,7 @@ export const services = [
         image: "https://images.pexels.com/photos/761297/pexels-photo-761297.jpeg?auto=compress&cs=tinysrgb&w=800",
         color: "bg-blue-50",
         fullDescription:
-            "Har du möbler, grovsopor eller annat som behöver köras bort? Vi hjälper till med hämtning och transport så att du slipper ordna allt själv.",
+            "Har du möbler, grovsopor eller annat som behöver köras bort i Gävle med omnejd? Vi hjälper till med hämtning och transport så att du slipper ordna allt själv.",
         subDescription:
             "Vi hämtar det som ska bort, sköter lastningen och transporterar det vidare. Vad som kan hämtas och hur det hanteras beror på material och uppdragets omfattning.",
         whyChooseTitle: "Varför välja Renovix Nordic för bortforsling?",
@@ -362,7 +362,7 @@ export const services = [
             "Skicka en beskrivning eller bilder på det som ska hämtas så återkommer vi med en offert.",
         reviewAuthor: "",
         footerText:
-            "Smidig bortforsling av möbler och grovsopor i Gävle med omnejd.",
+            "Smidig bortforsling av möbler och grovsopor i Gävle, Sandviken och närliggande orter.",
     },
 
     {
@@ -412,7 +412,7 @@ export const services = [
             "Kontakta oss för en offert på gräsklippning i Gävle med omnejd.",
         reviewAuthor: "",
         footerText:
-            "Gräsklippning och enklare trädgårdsunderhåll i Gävle med omnejd.",
+            "Gräsklippning och enklare trädgårdsunderhåll i Gävle, Sandviken och närliggande orter.",
     },
 ];
 

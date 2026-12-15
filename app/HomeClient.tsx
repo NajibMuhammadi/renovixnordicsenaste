@@ -141,18 +141,18 @@ export default function HomeClient() {
                                     Kvalitet & Trygghet i Gävleborg
                                 </span>
                                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif italic font-light text-[#1e3a5f] dark:text-white mb-8 leading-[1.1] tracking-tighter">
-                                    Ett hem som andas
+                                    Städning för hem och
                                     <br />
                                     <span className="text-[#f59e0b] font-normal">
-                                        rent
+                                        företag i Gävle
                                     </span>
                                 </h1>
                                 <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed mb-10 max-w-xl">
                                     Hos Renovix Nordic får du personlig
-                                    städhjälp i Gävle för hem och arbetsplatser.
-                                    Vi erbjuder bland annat hemstädning,
-                                    flyttstädning, storstädning och
-                                    kontorsstädning.
+                                    städhjälp för hem och arbetsplatser i Gävle,
+                                    Sandviken och övriga Gävleborg. Vi erbjuder
+                                    bland annat hemstädning, flyttstädning,
+                                    storstädning och kontorsstädning.
                                 </p>
 
                                 <div className="flex flex-col gap-6">

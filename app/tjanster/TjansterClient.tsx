@@ -27,9 +27,9 @@ export default function TjansterClient() {
                                     VÅRA STÄDTJÄNSTER
                                 </span>
                                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif italic font-light text-[#1e3a5f] dark:text-white mb-8 leading-[1.1] tracking-tighter">
-                                    Våra{" "}
+                                    Städtjänster i{" "}
                                     <span className="text-[#f59e0b]">
-                                        Tjänster
+                                        Gävle
                                     </span>
                                 </h1>
                             </motion.div>
@@ -63,7 +63,7 @@ export default function TjansterClient() {
                             },
                             {
                                 value: "50%",
-                                label: "RUT-avdrag direkt på fakturan",
+                                label: "RUT på berättigade tjänster",
                             },
                             {
                                 value: "0 kr",
@@ -107,9 +107,9 @@ export default function TjansterClient() {
                                         <span className="text-[10px] font-black uppercase tracking-widest text-[#1e3a5f]/40 dark:text-white/40 mb-2 block">
                                             {service.category}
                                         </span>
-                                        <h3 className="text-2xl font-display font-bold text-[#1e3a5f] dark:text-white mb-4">
+                                        <h2 className="text-2xl font-display font-bold text-[#1e3a5f] dark:text-white mb-4">
                                             {service.title}
-                                        </h3>
+                                        </h2>
                                         <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
                                             {service.description}
                                         </p>

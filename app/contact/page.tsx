@@ -1,16 +1,28 @@
 import { Metadata } from "next";
 import ContactClient from "./ContactClient";
+import { openGraphImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
-    title: "Boka städning och få gratis offert i Gävle",
+    title: "Kostnadsfri offert på städning",
     description:
-        "Fyll i formuläret för att få en kostnadsfri offert på flyttstädning, hemstädning eller kontorsstädning i Gävleborg.",
+        "Beskriv vad du behöver hjälp med så återkommer vi med en offert. Vi hjälper hem och företag i Gävle, Sandviken och Gävleborg.",
     alternates: { canonical: "/contact" },
     openGraph: {
-        title: "Få Gratis Offert på Städning i Gävleborg - Renovix Nordic",
+        title: "Kostnadsfri offert på städning | Renovix Nordic",
         description:
-            "Boka flyttstädning, hemstädning eller företagsstädning i Gävle och Gävleborg. Beskriv ditt uppdrag så återkommer vi med en offert.",
+            "Beskriv vad du behöver hjälp med så återkommer vi med en offert. Vi hjälper hem och företag i Gävle, Sandviken och Gävleborg.",
         url: "/contact",
+        siteName: "Renovix Nordic",
+        locale: "sv_SE",
+        type: "website",
+        images: [openGraphImage],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Kostnadsfri offert på städning | Renovix Nordic",
+        description:
+            "Beskriv vad du behöver hjälp med så återkommer vi med en offert. Vi hjälper hem och företag i Gävle, Sandviken och Gävleborg.",
+        images: [openGraphImage.url],
     },
 };
 

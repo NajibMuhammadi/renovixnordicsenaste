@@ -380,13 +380,13 @@ export default function ContactPage() {
             {/* Main form section */}
             <section className="py-8 sm:py-20 bg-white dark:bg-[#0a111a] transition-colors duration-300">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                         {/* Left side (på mobil visas den UNDER formuläret) */}
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="order-2 lg:order-1 lg:col-span-5 space-y-10"
+                            className="order-2 min-w-0 lg:order-1 lg:col-span-5 space-y-10"
                         >
                             <div>
                                 <h2 className="text-3xl font-serif italic text-[#1e3a5f] dark:text-white mb-6">
@@ -548,7 +548,7 @@ export default function ContactPage() {
                             initial={{ opacity: 0, x: 20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="order-1 lg:order-2 lg:col-span-7 bg-white dark:bg-slate-900/10 rounded-3xl p-5 sm:p-10 border border-slate-100 dark:border-white/5 shadow-xl shadow-slate-100/30 dark:shadow-none"
+                            className="order-1 min-w-0 lg:order-2 lg:col-span-7 bg-white dark:bg-slate-900/10 rounded-3xl p-5 sm:p-10 border border-slate-100 dark:border-white/5 shadow-xl shadow-slate-100/30 dark:shadow-none"
                         >
                             {status === "success" ? (
                                 <motion.div
@@ -1300,7 +1300,7 @@ export default function ContactPage() {
                                                     <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-white/5">
                                                         {[
                                                             "Kostnadsfri offert utan dolda bindningstider",
-                                                            "RUT-avdraget administreras direkt på fakturan (50% rabatt)",
+                                                            "RUT-avdrag kan hanteras direkt på fakturan för berättigade tjänster",
                                                             "Säker städgaranti på alla våra utförda uppdrag",
                                                         ].map((text, i) => (
                                                             <div
@@ -1332,7 +1332,7 @@ export default function ContactPage() {
                                                         </div>
                                                     )}
 
-                                                    <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex justify-between items-center gap-4">
+                                                    <div className="pt-4 border-t border-slate-100 dark:border-white/5 flex flex-col-reverse sm:flex-row sm:justify-between items-stretch sm:items-center gap-3 sm:gap-4">
                                                         <button
                                                             type="button"
                                                             onClick={
@@ -1342,7 +1342,7 @@ export default function ContactPage() {
                                                                 status ===
                                                                 "loading"
                                                             }
-                                                            className={backBtn}
+                                                            className={`${backBtn} w-full justify-center sm:w-auto`}
                                                         >
                                                             <ArrowLeft
                                                                 size={14}
@@ -1356,7 +1356,7 @@ export default function ContactPage() {
                                                                 status ===
                                                                 "loading"
                                                             }
-                                                            className="px-6 py-3.5 bg-[#1e3a5f] hover:bg-[#12243d] dark:bg-[#f59e0b] dark:text-[#1e3a5f] dark:hover:bg-[#d97706] text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-99 transition-all duration-300 shadow-lg shadow-blue-950/10 dark:shadow-none cursor-pointer outline-none group disabled:opacity-50"
+                                                            className="px-6 py-3.5 w-full sm:w-auto bg-[#1e3a5f] hover:bg-[#12243d] dark:bg-[#f59e0b] dark:text-[#1e3a5f] dark:hover:bg-[#d97706] text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-99 transition-all duration-300 shadow-lg shadow-blue-950/10 dark:shadow-none cursor-pointer outline-none group disabled:opacity-50"
                                                         >
                                                             <span>
                                                                 {status ===

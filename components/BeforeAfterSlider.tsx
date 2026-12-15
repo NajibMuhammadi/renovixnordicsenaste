@@ -52,7 +52,7 @@ export const BeforeAfterSlider = ({
             <div className="absolute inset-0">
                 <Image
                     src={afterImage}
-                    alt="Efter"
+                    alt="Bostad efter städning"
                     fill
                     className="object-cover"
                     referrerPolicy="no-referrer"
@@ -72,7 +72,7 @@ export const BeforeAfterSlider = ({
             >
                 <Image
                     src={beforeImage}
-                    alt="Före"
+                    alt="Bostad före städning"
                     fill
                     className="object-cover"
                     referrerPolicy="no-referrer"

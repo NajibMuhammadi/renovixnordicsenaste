@@ -52,12 +52,12 @@ export default function PortfolioPage() {
                                 transition={{ duration: 0.8 }}
                             >
                                 <span className="text-[#f59e0b] font-bold uppercase tracking-[0.4em] text-xs mb-6 block">
-                                    RESULTAT DU KAN SE
+                                    UTFÖRDA UPPDRAG
                                 </span>
                                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif italic font-light text-[#1e3a5f] dark:text-white mb-8 leading-[1.1] tracking-tighter">
-                                    Vårt{" "}
+                                    Våra{" "}
                                     <span className="text-[#f59e0b]">
-                                        Arbete
+                                        städreferenser
                                     </span>
                                 </h1>
                             </motion.div>
@@ -69,9 +69,9 @@ export default function PortfolioPage() {
                             className="lg:max-w-sm pb-4"
                         >
                             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                                En visuell resa genom våra senaste uppdrag i
-                                Gävle och Gävleborg – från hemstädning och
-                                flyttstädning till kontor och fastigheter.
+                                Se exempel från utförda uppdrag i Gävle, Ljusne
+                                och Söderhamn – bland annat flyttstädning,
+                                fönsterputs och akutstädning.
                             </p>
                         </motion.div>
                     </div>
@@ -134,7 +134,7 @@ export default function PortfolioPage() {
                                         <div className="relative rounded-[2rem] overflow-hidden aspect-square shadow-xl mb-6 block group-hover:shadow-2xl transition-shadow">
                                             <Image
                                                 src={item.image}
-                                                alt={`${item.title} - Referensprojekt i Gävleborg`}
+                                                alt={item.description}
                                                 fill
                                                 className="object-cover transition-transform duration-700 group-hover:scale-110"
                                                 referrerPolicy="no-referrer"

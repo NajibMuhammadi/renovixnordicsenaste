@@ -18,10 +18,8 @@ import {
     ChevronRight,
     Sparkle,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { services, portfolioItems } from "@/lib/data";
-import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { services } from "@/lib/data";
 
 // Structured checklists for each service to display in a high-end, premium magazine layout
 const checklists: Record<string, { category: string; items: string[] }[]> = {
@@ -148,34 +146,79 @@ const checklists: Record<string, { category: string; items: string[] }[]> = {
             ],
         },
     ],
+    kontorsstadning: [
+        {
+            category: "Kontorsytor",
+            items: [
+                "Dammtorkning av fria ytor och arbetsbord",
+                "Dammsugning och rengöring av golv enligt överenskommelse",
+                "Tömning av papperskorgar",
+                "Avtorkning av gemensamma ytor",
+            ],
+        },
+        {
+            category: "Kök, toaletter & entré",
+            items: [
+                "Rengöring av diskbänk och andra köksytor",
+                "Rengöring av toaletter och handfat",
+                "Avtorkning av entré och andra överenskomna ytor",
+            ],
+        },
+    ],
+    trappstadning: [
+        {
+            category: "Trapphus & entré",
+            items: [
+                "Sopning eller dammsugning av trappor och vilplan",
+                "Rengöring av golv enligt överenskommen metod",
+                "Avtorkning av ledstänger och lättåtkomliga ytor",
+                "Rengöring av entréytor",
+            ],
+        },
+        {
+            category: "Gemensamma utrymmen",
+            items: [
+                "Städning av hiss och gemensamma gångytor efter överenskommelse",
+                "Omfattning och frekvens anpassas efter fastigheten",
+            ],
+        },
+    ],
+    bortforsling: [
+        {
+            category: "Hämtning & lastning",
+            items: [
+                "Hämtning av möbler och grovsopor enligt överenskommelse",
+                "Hjälp med bärning och lastning",
+                "Transport till överenskommen mottagningsplats",
+            ],
+        },
+        {
+            category: "Planering av uppdraget",
+            items: [
+                "Bedömning av mängd och åtkomst utifrån din information",
+                "Offert baserad på uppdragets omfattning och avstånd",
+                "Genomgång av vad som ska hämtas före bokning",
+            ],
+        },
+    ],
+    grasklippning: [
+        {
+            category: "Gräsklippning",
+            items: [
+                "Klippning av överenskomna gräsytor",
+                "Regelbundet schema eller enstaka tillfälle",
+                "Intervall anpassat efter gräsmattans behov",
+            ],
+        },
+        {
+            category: "Efterarbete",
+            items: [
+                "Kantskärning när det ingår i överenskommelsen",
+                "Borttagning av gräsklipp enligt överenskommelse",
+            ],
+        },
+    ],
 };
-
-const defaultChecklist = [
-    {
-        category: "Förberedelse & Planering",
-        items: [
-            "Genomgång av dina specifika önskemål innan städningen påbörjas",
-            "Rätt utrustning och miljövänliga rengöringsmedel tas med",
-            "Tidsplanering som stör din vardag så lite som möjligt",
-        ],
-    },
-    {
-        category: "Utförande",
-        items: [
-            "Utbildad och pålitlig städpersonal utför arbetet enligt checklista",
-            "Extra fokus på detaljer och ytor som ofta glöms bort",
-            "Löpande kvalitetskontroll under hela uppdraget",
-        ],
-    },
-    {
-        category: "Trygghet & Garanti",
-        items: [
-            "Möjlighet till slutgenomgång tillsammans med dig",
-            "100% Nöjdhetsgaranti – eventuella anmärkningar åtgärdas kostnadsfritt",
-            "RUT-avdrag hanteras direkt på din faktura – du betalar endast 50% av arbetskostnaden",
-        ],
-    },
-];
 
 type ServiceWithReview = (typeof services)[number] & {
     reviewText?: string;
@@ -209,18 +252,20 @@ export default function ServiceDetailPage() {
         );
     }
 
-    // Find a matching portfolio item for real before-after comparison
-    const matchingPortfolio = portfolioItems.find(
-        (item) =>
-            item.id.includes(service.id) || item.category === service.category,
-    );
-
     // Split title into main and subtitle for high-end editorial contrast
-    const titleParts = service.title.split(" – ");
+    const titleParts = service.title.split(/ \| | – /, 2);
     const mainTitle = titleParts[0];
     const accentTitle = titleParts[1];
 
-    const currentChecklist = checklists[service.id] || defaultChecklist;
+    const hasRut = service.benefits.some((benefit) =>
+        benefit.startsWith("RUT-avdrag"),
+    );
+    const currentChecklist = checklists[service.id] || [
+        {
+            category: "Tjänstens omfattning",
+            items: [service.subDescription],
+        },
+    ];
 
     return (
         <main className="min-h-screen bg-[#FDFDFD] dark:bg-[#0a111a] selection:bg-[#f59e0b] selection:text-white transition-colors duration-300">
@@ -302,19 +347,21 @@ export default function ServiceDetailPage() {
 
                         <div className="text-left">
                             <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-white tracking-tight">
-                                50%
+                                {hasRut ? "50%" : "Offert"}
                             </div>
                             <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-2">
-                                RUT-avdrag direkt på fakturan
+                                {hasRut
+                                    ? "RUT-avdrag på arbetskostnaden"
+                                    : "Pris efter uppdragets omfattning"}
                             </div>
                         </div>
 
                         <div className="text-left">
                             <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-white tracking-tight">
-                                100%
+                                3 steg
                             </div>
                             <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-2">
-                                Nöjd-kund-garanti (48h)
+                                Tydlig arbetsprocess
                             </div>
                         </div>
 
@@ -340,16 +387,13 @@ export default function ServiceDetailPage() {
                             <div className="space-y-12">
                                 <div>
                                     <span className="text-[#f59e0b] font-bold uppercase tracking-[0.3em] text-[11px] mb-3 block">
-                                        Fullständig specifikation
+                                        Tjänstens omfattning
                                     </span>
                                     <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#1e3a5f] dark:text-white tracking-tight">
-                                        Detta ingår alltid i tjänsten
+                                        Vad tjänsten kan omfatta
                                     </h2>
                                     <p className="text-slate-600 dark:text-slate-400 mt-4 font-light text-base leading-relaxed max-w-2xl">
-                                        Vi arbetar noggrant efter en tydlig och
-                                        genomtänkt checklista för att
-                                        säkerställa att varje del av bostaden
-                                        blir ordentligt rengjord.
+                                        {service.subDescription}
                                     </p>
                                 </div>
 
@@ -406,29 +450,18 @@ export default function ServiceDetailPage() {
                             <div className="space-y-12 pt-8 border-t border-slate-100 dark:border-white/5">
                                 <div>
                                     <span className="text-[#f59e0b] font-bold uppercase tracking-[0.3em] text-[11px] mb-3 block">
-                                        Kvalitetsgaranti
+                                        Fördelar med tjänsten
                                     </span>
                                     <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#1e3a5f] dark:text-white tracking-tight">
-                                        {service.whyChooseTitle ||
-                                            `Varför välja oss för din städning?`}
+                                        {service.whyChooseTitle}
                                     </h2>
                                     <p className="text-slate-600 dark:text-slate-400 mt-4 font-light text-base leading-relaxed max-w-2xl">
-                                        {service.whyChooseDescription ||
-                                            "Vi kombinerar personlig service med kompromisslös noggrannhet. Med erfarna medarbetare, fasta priser och marknadens bästa garantier skapar vi en trygg och smidig upplevelse för dig i hela Gävleborg."}
+                                        {service.whyChooseDescription}
                                     </p>
                                 </div>
 
                                 <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
-                                    {(
-                                        service.benefits || [
-                                            "Städfirma med service i Gävle",
-                                            "100% Nöjd-Kund-Garanti på samtliga uppdrag",
-                                            "Miljösmarta rengöringsprodukter för ett sundare hem",
-                                            "Fullt försäkrad personal med ansvarsförsäkring",
-                                            "Utbildade experter med öga för minsta detalj",
-                                            "Smarta RUT-avdrag direkt på din slutfaktura",
-                                        ]
-                                    ).map((benefitText: string, i: number) => {
+                                    {service.benefits.map((benefitText, i) => {
                                         const benefitTitle =
                                             benefitText.includes(" - ")
                                                 ? benefitText.split(" - ")[0]
@@ -474,31 +507,12 @@ export default function ServiceDetailPage() {
                                         Arbetsprocess
                                     </span>
                                     <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#1e3a5f] dark:text-white tracking-tight">
-                                        {service.processTitle ||
-                                            "Så enkelt fungerar det"}
+                                        {service.processTitle}
                                     </h2>
                                 </div>
 
                                 <div className="grid md:grid-cols-3 gap-8">
-                                    {(
-                                        service.steps || [
-                                            {
-                                                step: "01",
-                                                title: "Snabb Offert",
-                                                desc: "Få ett fast, transparent prisförslag direkt baserat på dina önskemål.",
-                                            },
-                                            {
-                                                step: "02",
-                                                title: "Noggrant Utförande",
-                                                desc: "Vår legitimerade städpersonal utför städningen enligt den strikta checklistan.",
-                                            },
-                                            {
-                                                step: "03",
-                                                title: "Nöjdhetsgaranti",
-                                                desc: "Vi genomför en gemensam slutbesiktning för att säkra att allt är perfekt.",
-                                            },
-                                        ]
-                                    ).map((item: any, i: number) => (
+                                    {service.steps.map((item, i) => (
                                         <div key={i} className="space-y-4">
                                             <div className="text-5xl font-serif italic font-light text-[#f59e0b]/30 leading-none">
                                                 {item.step}
@@ -525,13 +539,11 @@ export default function ServiceDetailPage() {
                                     Direktbokning
                                 </span>
                                 <h3 className="text-2xl font-serif italic font-light mb-4 text-[#1e3a5f] dark:text-white leading-tight">
-                                    {service.sidebarTitle ||
-                                        "Få personlig rådgivning"}
+                                    {service.sidebarTitle}
                                 </h3>
 
                                 <p className="text-slate-500 dark:text-slate-400 text-sm font-light leading-relaxed mb-8">
-                                    {service.sidebarText ||
-                                        "Våra rådgivare finns här för att svara på frågor och skräddarsy en städning helt efter din vardag."}
+                                    {service.sidebarText}
                                 </p>
 
                                 {/* Direct buttons */}
@@ -621,26 +633,27 @@ export default function ServiceDetailPage() {
                             )}
 
                             {/* RUT-avdrag Educational Panel (Clean amber border) */}
-                            <div className="p-8 rounded-[2.5rem] bg-[#f59e0b]/5 border border-[#f59e0b]/10 space-y-4">
-                                <div className="flex items-center gap-3 text-[#f59e0b]">
-                                    <Info size={18} />
-                                    <h4 className="font-bold text-xs uppercase tracking-wider text-[#1e3a5f] dark:text-[#f59e0b]">
-                                        Om RUT-avdraget
-                                    </h4>
-                                </div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">
-                                    Som privatperson betalar du endast{" "}
-                                    <strong>50% av arbetskostnaden</strong>. Vi
-                                    ansöker om avdraget hos Skatteverket och
-                                    sköter all administration. Prissänkningen
-                                    sker direkt på din faktura!
-                                </p>
-                                {service.footerText && (
-                                    <div className="pt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-t border-[#f59e0b]/10">
-                                        {service.footerText}
+                            {hasRut && (
+                                <div className="p-8 rounded-[2.5rem] bg-[#f59e0b]/5 border border-[#f59e0b]/10 space-y-4">
+                                    <div className="flex items-center gap-3 text-[#f59e0b]">
+                                        <Info size={18} />
+                                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#1e3a5f] dark:text-[#f59e0b]">
+                                            Om RUT-avdraget
+                                        </h4>
                                     </div>
-                                )}
-                            </div>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 font-light leading-relaxed">
+                                        Du kan ha rätt till 50 % RUT-avdrag på
+                                        arbetskostnaden. Vi hanterar ansökan hos
+                                        Skatteverket när tjänsten och dina
+                                        villkor uppfyller kraven.
+                                    </p>
+                                    {service.footerText && (
+                                        <div className="pt-2 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest border-t border-[#f59e0b]/10">
+                                            {service.footerText}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -675,7 +688,12 @@ export default function ServiceDetailPage() {
                                             {otherService.category}
                                         </span>
                                         <h4 className="text-xl font-display font-bold text-[#1e3a5f] dark:text-white mb-3">
-                                            {otherService.title.split(" – ")[0]}
+                                            {
+                                                otherService.title.split(
+                                                    / \| | – /,
+                                                    2,
+                                                )[0]
+                                            }
                                         </h4>
                                         <p
                                             data-nosnippet

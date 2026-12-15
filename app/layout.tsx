@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { openGraphImage } from "@/lib/seo";
 // @ts-ignore
 import "./globals.css";
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
         template: "%s | Renovix Nordic",
     },
     description:
-        "Renovix Nordic i Gävle erbjuder professionell flyttstädning, hemstädning, kontorsstädning och fönsterputsning i hela Gävleborg. 100% nöjdhetsgaranti.",
+        "Städhjälp för hem och företag i Gävle och Gävleborg. Se våra tjänster, priser och referensuppdrag.",
     authors: [{ name: "Renovix Nordic" }],
     creator: "Renovix Nordic",
     publisher: "Renovix Nordic",
@@ -38,17 +39,19 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Renovix Nordic | Städning i Gävle och Gävleborg",
         description:
-            "Professionell städning och fastighetsskötsel i Gävle med omnejd. 100% nöjdhetsgaranti och RUT-avdrag. Boka din städning idag!",
+            "Städning för hem och företag i Gävle och Gävleborg. Läs om våra tjänster, priser och genomförda uppdrag.",
         url: "https://renovixnordic.se",
-        siteName: "Renovix Nordic Gävle",
+        siteName: "Renovix Nordic",
         locale: "sv_SE",
         type: "website",
+        images: [openGraphImage],
     },
     twitter: {
         card: "summary_large_image",
         title: "Renovix Nordic | Städning i Gävle och Gävleborg",
         description:
-            "Bästa städservicen i Gävleborg. Vi fixar allt från flyttstädning till gräsklippning.",
+            "Städning för hem och företag i Gävle och Gävleborg. Läs om våra tjänster, priser och genomförda uppdrag.",
+        images: [openGraphImage.url],
     },
     robots: {
         index: true,
@@ -74,22 +77,24 @@ import { ThemeProvider } from "@/lib/ThemeContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const localBusinessSchema = {
+const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Organization",
+    "@id": "https://renovixnordic.se/#business",
     name: "Renovix Nordic",
     url: "https://renovixnordic.se",
     telephone: "+46760368628",
     email: "info@renovixnordic.se",
     description:
-        "Professionell städning och fastighetsskötsel i Gävle och hela Gävleborg.",
-    areaServed: ["Gävle", "Sandviken", "Gävleborg"],
-    serviceType: [
-        "Hemstädning",
-        "Flyttstädning",
-        "Storstädning",
-        "Kontorsstädning",
-        "Fönsterputsning",
+        "Städning och fastighetsservice i Gävle, Sandviken och Gävleborg.",
+    sameAs: [
+        "https://www.instagram.com/renovixnordic",
+        "https://www.facebook.com/1101739859679132",
+    ],
+    areaServed: [
+        { "@type": "City", name: "Gävle" },
+        { "@type": "City", name: "Sandviken" },
+        { "@type": "AdministrativeArea", name: "Gävleborg" },
     ],
 };
 
@@ -123,7 +128,7 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(localBusinessSchema),
+                        __html: JSON.stringify(organizationSchema),
                     }}
                 />
                 <ThemeProvider>

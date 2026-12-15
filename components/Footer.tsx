@@ -47,7 +47,7 @@ const Footer = () => {
                         <ul className="space-y-4 text-sm text-slate-500 dark:text-slate-400">
                             <li>
                                 <Link
-                                    href="/tjanster"
+                                    href="/services/kontorsstadning"
                                     className="hover:text-[#f59e0b] transition-colors"
                                 >
                                     Alla tjänster
@@ -66,7 +66,7 @@ const Footer = () => {
                                     href="/tjanster"
                                     className="hover:text-[#f59e0b] transition-colors"
                                 >
-                                    Företagstädning
+                                    Företagsstädning
                                 </Link>
                             </li>
                         </ul>
