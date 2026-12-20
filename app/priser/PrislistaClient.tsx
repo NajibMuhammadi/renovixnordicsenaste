@@ -431,14 +431,10 @@ export default function PrislistaClient() {
     const storTotal = calculateStorEstimate();
     const fonsterTotal = fonsterChoice + 99;
     const flyttNykundTotal =
-        flyttTotal !== null
-            ? calculateNykundspris(flyttTotal)
-            : null;
+        flyttTotal !== null ? calculateNykundspris(flyttTotal) : null;
     const hemNykundTotal = calculateNykundspris(hemTotal);
     const storNykundTotal =
-        storTotal !== null
-            ? calculateNykundspris(storTotal)
-            : null;
+        storTotal !== null ? calculateNykundspris(storTotal) : null;
     const fonsterNykundTotal = calculateNykundspris(fonsterTotal);
 
     return (
@@ -448,7 +444,7 @@ export default function PrislistaClient() {
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
                     <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-[#f59e0b]/30 bg-[#fef3c7] px-4 py-3 text-[#1e3a5f] dark:border-[#f59e0b]/30 dark:bg-[#f59e0b]/10 dark:text-white">
                         <p className="text-sm sm:text-base font-bold">
-                            Nykundspris efter RUT och 10 % rabatt: 1 888 kr · Ring{" "}
+                            10 % rabatt på din första städning · Ring{" "}
                             <a
                                 href="tel:0760368628"
                                 className="underline decoration-[#f59e0b] underline-offset-4 hover:text-[#b45309] dark:hover:text-[#f59e0b]"
@@ -468,20 +464,24 @@ export default function PrislistaClient() {
                             Prislista &amp; RUT-avdrag i Gävle
                         </span>
                         <h1 className="text-4xl sm:text-6xl font-serif italic font-light text-[#1e3a5f] dark:text-white mb-5 leading-[1.1] tracking-tight">
-                            Tydliga &amp; fasta priser på{" "}
-                            <span className="text-[#f59e0b]">städning</span>
+                            Städfirma i Gävle med{" "}
+                            <span className="text-[#f59e0b]">fasta priser</span>
                         </h1>
-                        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-8">
-                            Här hittar du våra fasta priser för flyttstädning,
-                            hemstädning, storstädning och fönsterputs. Alla
-                            priser för privatpersoner är inklusive moms och
-                            visas efter 50% RUT-avdrag som dras direkt på
-                            fakturan.
+                        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-4">
+                            Flyttstädning, hemstädning, storstädning och
+                            fönsterputs i Gävle med omnejd. Alla priser är
+                            inklusive moms och efter 50 % RUT-avdrag som dras
+                            direkt på fakturan. Som ny kund får du dessutom 10 %
+                            rabatt på din första städning.
+                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+                            Nykundspriset gäller första städningen och
+                            inkluderar 50 % RUT-avdrag och 10 % rabatt.
                         </p>
                         <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <div className="flex items-center gap-2">
                                 <Check className="text-[#f59e0b] w-4 h-4 shrink-0" />
-                                <span>50% RUT-avdrag dras direkt</span>
+                                <span>50 % RUT direkt</span>
                             </div>
                             <span
                                 className="text-slate-300 dark:text-slate-700"
@@ -491,7 +491,7 @@ export default function PrislistaClient() {
                             </span>
                             <div className="flex items-center gap-2">
                                 <ShieldCheck className="text-[#f59e0b] w-4 h-4 shrink-0" />
-                                <span>100% Städgaranti</span>
+                                <span>100 % Städgaranti</span>
                             </div>
                             <span
                                 className="text-slate-300 dark:text-slate-700"
@@ -501,7 +501,17 @@ export default function PrislistaClient() {
                             </span>
                             <div className="flex items-center gap-2">
                                 <Check className="text-[#f59e0b] w-4 h-4 shrink-0" />
-                                <span>Fasta priser utan dolda avgifter</span>
+                                <span>Fasta priser</span>
+                            </div>
+                            <span
+                                className="text-slate-300 dark:text-slate-700"
+                                aria-hidden="true"
+                            >
+                                ·
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <Check className="text-[#f59e0b] w-4 h-4 shrink-0" />
+                                <span>Försäkrade via Trygg-Hansa</span>
                             </div>
                         </div>
                     </div>
@@ -657,7 +667,7 @@ export default function PrislistaClient() {
                                                 Efter RUT* (50% avdrag)
                                             </th>
                                             <th className="py-4 px-6 text-[#1e3a5f] dark:text-[#f59e0b]">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </th>
                                             <th className="py-4 px-6 text-right">
                                                 Boka
@@ -741,7 +751,7 @@ export default function PrislistaClient() {
                                                 </div>
                                                 {tier.baseRut !== null && (
                                                     <div className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400">
-                                                        Nykundspris efter RUT
+                                                        Nykundspris första städningen
                                                     </div>
                                                 )}
                                                 <div className="text-sm font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
@@ -806,7 +816,7 @@ export default function PrislistaClient() {
                                                 )}
                                             </span>
                                             <span className="text-[10px] text-slate-400">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </span>
                                         </div>
                                     </div>
@@ -880,7 +890,7 @@ export default function PrislistaClient() {
                                                 {plan.pricePerHour}
                                             </div>
                                             <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </div>
                                             <div className="text-2xl font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                 {calculateNykundspris(
@@ -965,7 +975,7 @@ export default function PrislistaClient() {
                                                 Efter RUT* (50% avdrag)
                                             </th>
                                             <th className="py-4 px-6 text-[#1e3a5f] dark:text-[#f59e0b]">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </th>
                                             <th className="py-4 px-6 text-right">
                                                 Boka
@@ -1035,7 +1045,7 @@ export default function PrislistaClient() {
                                                 </div>
                                                 {item.rutNum !== null && (
                                                     <div className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400">
-                                                        Nykundspris efter RUT
+                                                        Nykundspris första städningen
                                                     </div>
                                                 )}
                                                 <div className="text-sm font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
@@ -1130,7 +1140,7 @@ export default function PrislistaClient() {
                                                 {pkg.rutPrice}
                                             </div>
                                             <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </div>
                                             <div className="text-2xl font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                 {formatKr(
@@ -1212,26 +1222,9 @@ export default function PrislistaClient() {
                                             <div className="text-[11px] text-slate-400">
                                                 Pris exkl. moms
                                             </div>
-                                            <div className="text-base text-slate-400 tabular-nums line-through">
+                                            <div className="text-2xl font-black text-[#1e3a5f] dark:text-white tabular-nums">
                                                 {item.price}
                                             </div>
-                                            {item.priceNum !== null ? (
-                                                <>
-                                                    <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">
-                                                        Nykundspris exkl. moms
-                                                    </div>
-                                                    <div className="text-2xl font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
-                                                        {calculateNykundspris(
-                                                            item.priceNum,
-                                                        ).toLocaleString("sv-SE")}{" "}
-                                                        kr/timme
-                                                    </div>
-                                                </>
-                                            ) : (
-                                                <div className="mt-1 text-sm font-black text-[#1e3a5f] dark:text-[#f59e0b]">
-                                                    Nykundsoffert
-                                                </div>
-                                            )}
                                         </div>
                                         <Link
                                             href={`/contact?service=kontorsstadning&type=${encodeURIComponent(item.service)}`}
@@ -1245,10 +1238,6 @@ export default function PrislistaClient() {
                         </div>
                     </section>
                 )}
-
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Nykundspriset gäller första städningen och inkluderar 50 % RUT-avdrag och 10 % rabatt.
-                </p>
 
                 {/* ========================================================================= */}
                 {/* INTERACTIVE PRICE CALCULATOR (PLACED BELOW THE ACTUAL PRICING TABLES)      */}
@@ -1828,7 +1817,7 @@ export default function PrislistaClient() {
                                                     )}
                                                 </div>
                                                 <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                    Nykundspris efter RUT
+                                                    Nykundspris första städningen
                                                 </div>
                                                 <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                     {flyttNykundTotal !== null
@@ -1865,7 +1854,7 @@ export default function PrislistaClient() {
                                                 kr
                                             </div>
                                             <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </div>
                                             <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                 {formatKr(hemNykundTotal)}
@@ -1892,7 +1881,7 @@ export default function PrislistaClient() {
                                                     kr
                                                 </div>
                                                 <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                    Nykundspris efter RUT
+                                                    Nykundspris första städningen
                                                 </div>
                                                 <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                     {storNykundTotal !== null
@@ -1927,7 +1916,7 @@ export default function PrislistaClient() {
                                                 kr
                                             </div>
                                             <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                Nykundspris efter RUT
+                                                Nykundspris första städningen
                                             </div>
                                             <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                 {formatKr(fonsterNykundTotal)}
