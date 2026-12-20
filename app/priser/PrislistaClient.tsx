@@ -106,7 +106,13 @@ const flyttstadningPrices: FlyttTier[] = [
     },
 ];
 
-const flyttAddons = [
+const flyttAddons: {
+    id: string;
+    name: string;
+    rutPrice: number;
+    regularPrice: number;
+    fixed?: boolean;
+}[] = [
     { id: "balkong", name: "Balkong", rutPrice: 249, regularPrice: 498 },
     {
         id: "inglasadBalkong",
@@ -430,12 +436,28 @@ export default function PrislistaClient() {
     const hemTotal = calculateHemEstimate();
     const storTotal = calculateStorEstimate();
     const fonsterTotal = fonsterChoice + 99;
+    const flyttFixedAddonsTotal = selectedAddons.reduce((sum, id) => {
+        const addon = flyttAddons.find((item) => item.id === id);
+        return sum + (addon?.fixed ? addon.rutPrice : 0);
+    }, 0);
+    const flyttDiscountableTotal =
+        flyttCurrentTier.rut !== null
+            ? selectedAddons.reduce((sum, id) => {
+                  const addon = flyttAddons.find((item) => item.id === id);
+                  return sum + (addon && !addon.fixed ? addon.rutPrice : 0);
+              }, flyttCurrentTier.rut)
+            : null;
     const flyttNykundTotal =
-        flyttTotal !== null ? calculateNykundspris(flyttTotal) : null;
-    const hemNykundTotal = calculateNykundspris(hemTotal);
+        flyttDiscountableTotal !== null
+            ? calculateNykundspris(flyttDiscountableTotal) +
+              flyttFixedAddonsTotal
+            : null;
+    const hemNykundTotal =
+        calculateNykundspris(hemWorkCost) + HEM_TRAVEL_FEE;
     const storNykundTotal =
         storTotal !== null ? calculateNykundspris(storTotal) : null;
-    const fonsterNykundTotal = calculateNykundspris(fonsterTotal);
+    const fonsterNykundTotal =
+        calculateNykundspris(fonsterChoice) + 99;
 
     return (
         <div className="min-h-screen bg-[#FDFDFD] dark:bg-[#0a111a] selection:bg-[#f59e0b] selection:text-white transition-colors duration-300">
@@ -787,19 +809,28 @@ export default function PrislistaClient() {
                                             {addon.name}
                                         </span>
                                         <div>
-                                            <span className="text-sm text-slate-400 tabular-nums line-through block">
-                                                {addon.rutPrice} kr
-                                            </span>
-                                            <span className="text-base font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums block">
-                                                {formatKr(
-                                                    calculateNykundspris(
-                                                        addon.rutPrice,
-                                                    ),
-                                                )}
-                                            </span>
-                                            <span className="text-[10px] text-slate-400">
-                                                Nykundspris första städningen
-                                            </span>
+                                            {addon.fixed ? (
+                                                <span className="text-base font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums block">
+                                                    {addon.rutPrice} kr
+                                                </span>
+                                            ) : (
+                                                <>
+                                                    <span className="text-sm text-slate-400 tabular-nums line-through block">
+                                                        {addon.rutPrice} kr
+                                                    </span>
+                                                    <span className="text-base font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums block">
+                                                        {formatKr(
+                                                            calculateNykundspris(
+                                                                addon.rutPrice,
+                                                            ),
+                                                        )}
+                                                    </span>
+                                                    <span className="text-[10px] text-slate-400">
+                                                        Nykundspris första
+                                                        städningen
+                                                    </span>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 ))}
@@ -810,7 +841,8 @@ export default function PrislistaClient() {
                                 <span>
                                     <strong>Tydlig reseavgift:</strong> Vi tar
                                     149 kr i fast avgift för material och
-                                    transport inom Gävle.
+                                    transport inom Gävle. Avgiften rabatteras
+                                    inte.
                                 </span>
                             </div>
                         </div>
@@ -1811,9 +1843,12 @@ export default function PrislistaClient() {
                                                         : "Offert"}
                                                 </div>
                                                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                                                    50% RUT-avdrag dras direkt
-                                                    på fakturan. Städgaranti
-                                                    ingår alltid.
+                                                    10 % rabatt gäller själva
+                                                    städningen. Fasta avgifter
+                                                    (material, transport och
+                                                    framkörning) tillkommer
+                                                    utan rabatt.
+                                                    {" "}Städgaranti ingår alltid.
                                                 </p>
                                             </div>
                                         ) : (
@@ -1844,13 +1879,11 @@ export default function PrislistaClient() {
                                                 {formatKr(hemNykundTotal)}
                                             </div>
                                             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                                                Per städtillfälle efter
-                                                RUT-avdrag inklusive
-                                                framkörning. Du betalar för{" "}
-                                                {formatHours(
-                                                    hemBilledPersonHours,
-                                                )}{" "}
-                                                arbetstimmar.
+                                                10 % rabatt gäller själva
+                                                städningen. Fasta avgifter
+                                                (material, transport och
+                                                framkörning) tillkommer utan
+                                                rabatt.
                                             </p>
                                         </div>
                                     )}
@@ -1907,8 +1940,11 @@ export default function PrislistaClient() {
                                                 {formatKr(fonsterNykundTotal)}
                                             </div>
                                             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                                                Inklusive putsning av upp till
-                                                12 fönster och framkörning.
+                                                10 % rabatt gäller själva
+                                                städningen. Fasta avgifter
+                                                (material, transport och
+                                                framkörning) tillkommer utan
+                                                rabatt.
                                             </p>
                                         </div>
                                     )}
