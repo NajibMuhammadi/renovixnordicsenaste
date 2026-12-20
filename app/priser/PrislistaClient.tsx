@@ -425,6 +425,23 @@ export default function PrislistaClient() {
             {/* Header / Hero */}
             <section className="pt-36 pb-14 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900/60 dark:to-[#0a111a] border-b border-slate-200/60 dark:border-white/5 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-[#f59e0b]/30 bg-[#fef3c7] px-4 py-3 text-[#1e3a5f] dark:border-[#f59e0b]/30 dark:bg-[#f59e0b]/10 dark:text-white">
+                        <p className="text-sm sm:text-base font-bold">
+                            10 % rabatt på din första städning · Ring{" "}
+                            <a
+                                href="tel:0760368628"
+                                className="underline decoration-[#f59e0b] underline-offset-4 hover:text-[#b45309] dark:hover:text-[#f59e0b]"
+                            >
+                                076-036 86 28
+                            </a>
+                        </p>
+                        <Link
+                            href="/contact"
+                            className="inline-flex w-fit shrink-0 items-center justify-center rounded-lg bg-[#1e3a5f] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#294e78] dark:bg-[#f59e0b] dark:text-[#1e3a5f] dark:hover:bg-[#fbbf24]"
+                        >
+                            Få offert
+                        </Link>
+                    </div>
                     <div className="max-w-3xl">
                         <span className="text-[#f59e0b] font-bold uppercase tracking-[0.25em] text-xs mb-3 block">
                             Prislista &amp; RUT-avdrag i Gävle
