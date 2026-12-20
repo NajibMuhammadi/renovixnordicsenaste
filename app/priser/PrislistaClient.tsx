@@ -468,30 +468,12 @@ export default function PrislistaClient() {
                             <span className="text-[#f59e0b]">fasta priser</span>
                         </h1>
                         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed font-normal mb-4">
-                            Flyttstädning, hemstädning, storstädning och
-                            fönsterputs i Gävle med omnejd. Alla priser är
-                            inklusive moms och efter 50 % RUT-avdrag som dras
-                            direkt på fakturan. Som ny kund får du dessutom 10 %
-                            rabatt på din första städning.
-                        </p>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
-                            Nykundspriset gäller första städningen och
-                            inkluderar 50 % RUT-avdrag och 10 % rabatt.
+                            Flytt-, hem- och storstädning samt fönsterputs i Gävle med omnejd. Alla priser är inklusive moms och efter 50 % RUT-avdrag. Som ny kund får du 10 % rabatt på första städningen, och nykundspriset visas i varje prislista.
                         </p>
                         <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <div className="flex items-center gap-2">
-                                <Check className="text-[#f59e0b] w-4 h-4 shrink-0" />
-                                <span>50 % RUT direkt</span>
-                            </div>
-                            <span
-                                className="text-slate-300 dark:text-slate-700"
-                                aria-hidden="true"
-                            >
-                                ·
-                            </span>
-                            <div className="flex items-center gap-2">
                                 <ShieldCheck className="text-[#f59e0b] w-4 h-4 shrink-0" />
-                                <span>100 % Städgaranti</span>
+                                <span>Städgaranti efter besiktning</span>
                             </div>
                             <span
                                 className="text-slate-300 dark:text-slate-700"
@@ -637,8 +619,7 @@ export default function PrislistaClient() {
                                     Flyttstädning med städgaranti
                                 </h2>
                                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                                    Priser inklusive moms och efter 50%
-                                    RUT-avdrag. 100% städgaranti ingår alltid.
+                                    Om något behöver åtgärdas efter besiktningen kommer vi tillbaka och åtgärdar det utan extra kostnad.
                                 </p>
                             </div>
                             <Link
@@ -751,7 +732,8 @@ export default function PrislistaClient() {
                                                 </div>
                                                 {tier.baseRut !== null && (
                                                     <div className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400">
-                                                        Nykundspris första städningen
+                                                        Nykundspris första
+                                                        städningen
                                                     </div>
                                                 )}
                                                 <div className="text-sm font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
@@ -1045,7 +1027,8 @@ export default function PrislistaClient() {
                                                 </div>
                                                 {item.rutNum !== null && (
                                                     <div className="mt-0.5 text-[9px] text-slate-500 dark:text-slate-400">
-                                                        Nykundspris första städningen
+                                                        Nykundspris första
+                                                        städningen
                                                     </div>
                                                 )}
                                                 <div className="text-sm font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
@@ -1817,7 +1800,8 @@ export default function PrislistaClient() {
                                                     )}
                                                 </div>
                                                 <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                    Nykundspris första städningen
+                                                    Nykundspris första
+                                                    städningen
                                                 </div>
                                                 <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                     {flyttNykundTotal !== null
@@ -1881,7 +1865,8 @@ export default function PrislistaClient() {
                                                     kr
                                                 </div>
                                                 <div className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                                    Nykundspris första städningen
+                                                    Nykundspris första
+                                                    städningen
                                                 </div>
                                                 <div className="text-3xl sm:text-4xl font-display font-black text-[#1e3a5f] dark:text-[#f59e0b] tabular-nums">
                                                     {storNykundTotal !== null
